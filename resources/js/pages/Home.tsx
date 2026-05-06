@@ -6,6 +6,7 @@ import ProductItem from '@/components/ProductItem';
 
 export default function Home({ products }: { products: any }) {
     const { auth } = usePage().props as any;
+    console.log(products)
 
     return (
         <>

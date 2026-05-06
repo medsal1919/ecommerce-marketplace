@@ -30,15 +30,30 @@ class VendorController extends Controller
         return back()->with('success', 'Your vendor account has been created!');
     }
 
+
+
     public function show(Vendor $vendor)
     {
+        if ($vendor->status !== 'approved') {
+            return inertia('Vendor/Show', [
+                'vendor' => $vendor,
+                'products' => [
+                    'data' => [],
+                    'current_page' => 1,
+                    'last_page' => 1,
+                    'next_page_url' => null,
+                    'prev_page_url' => null,
+                ],
+            ]);
+        }
+
         $products = Product::where('created_by', $vendor->user_id)
             ->published()
             ->with(['media', 'user', 'departement'])
             ->paginate(12);
 
         return inertia('Vendor/Show', [
-            'vendor'   => array_merge($vendor->toArray(), [
+            'vendor' => array_merge($vendor->toArray(), [
                 'cover_image' => $vendor->getFirstMediaUrl('cover_image'),
             ]),
             'products' => [
@@ -50,7 +65,6 @@ class VendorController extends Controller
             ],
         ]);
     }
-
     public function update(Request $request)
     {
         $request->validate([

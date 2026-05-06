@@ -47,15 +47,34 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
-            ],
+            'user' => $request->user()
+                ? [
+                    'id' => $request->user()->id,
+                    'name' => $request->user()->name,
+                    'email' => $request->user()->email,
+                    'role' => $request->user()->role, 
+                    'vendor' => $request->user()->vendor,
+                ]
+                : null,
+           ],
             'cartTotalQuantity' => $cartService->getTotalQuantity(),
             'flash' => [
                 'success' => $request->session()->get('success'),
                 'error'   => $request->session()->get('error'),
             ],
-            'departments' => fn () => Departement::all(),
-            'categories' => fn () => Category::all(),
+            'departments' => fn () => Departement::with('categories')->get()->map(fn($dept) => [
+                'id'         => $dept->id,
+                'name'       => $dept->name,
+                'categories' => $dept->categories->map(fn($cat) => [
+                    'id'              => $cat->id,
+                    'name'            => $cat->name,
+                    'departement_id'  => $cat->departement_id,
+                ]),
+                // 'categories' => $dept->categories->map(fn($cat) => [
+                //     'id'   => $cat->id,
+                //     'name' => $cat->name,
+                // ]),
+            ]),
         ]);
     }
 }

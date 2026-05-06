@@ -13,7 +13,7 @@ class ProductController extends Controller
 {
     public function home()
     {
-        $products = Product::published()
+        $products = Product::visible()
             ->with(['user.vendor', 'departement', 'media'])
             ->paginate(12);
 
@@ -41,7 +41,7 @@ class ProductController extends Controller
 
     public function index(Request $request)
     {
-        $query = Product::query()
+        $query = Product::visible()
             ->with(['media', 'departement', 'category', 'user']);
 
         if ($request->filled('department')) {
@@ -59,10 +59,6 @@ class ProductController extends Controller
 
         return inertia('Product/Index', [
             'products' => ProductResource::collection($products),
-
-            'departments' => Departement::all(),
-
-            'categories' => Category::all(),
         ]);
     }
 

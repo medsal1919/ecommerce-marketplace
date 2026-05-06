@@ -79,4 +79,13 @@ class Product extends Model implements HasMedia
     {
         return $this->belongsTo(Vendor::class, 'created_by', 'user_id');
     }
+
+    public function scopeVisible($query)
+    {
+        return $query
+            ->where('status', 'published')
+            ->whereHas('user.vendor', function ($q) {
+                $q->where('status', 'approved');
+            });
+    }
 }

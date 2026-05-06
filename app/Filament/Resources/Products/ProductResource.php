@@ -182,8 +182,15 @@ class ProductResource extends Resource
 
     
 
-    public static function getEloquentQuery():Builder
+
+    public static function getEloquentQuery(): Builder
     {
-      return parent::getEloquentQuery()->forVendor();
+        $query = parent::getEloquentQuery();
+
+        if (auth()->user()->vendor) {
+            $query->where('created_by', auth()->id());
+        }
+
+        return $query;
     }
 }

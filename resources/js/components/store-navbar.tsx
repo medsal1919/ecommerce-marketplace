@@ -1,5 +1,6 @@
+
 import { Link, router, usePage } from '@inertiajs/react';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Search, ChevronDown } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -8,93 +9,87 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import FlashMessage from './FlashMessage';
 import { useState } from 'react';
 
-export default function StoreNavbar({ cartCount = 0 }) {
-    const { auth, cartTotalQuantity } = usePage().props as any;
-    const { departments, categories } = usePage().props as any;
-    const getInitials = (name: string) => {
-        return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
-    };
-    const [selectedDepartment, setSelectedDepartment] = useState('');
-    const [selectedCategory, setSelectedCategory] = useState('');
-    const handleFilter = () => {
-        router.get(route('products.index'), {
-            department: selectedDepartment || undefined,
-            category: selectedCategory || undefined,
-        });
-    };
-    const filteredCategories = selectedDepartment
-        ? categories.filter(
-            (category: any) =>
-                category.departement_id == selectedDepartment
-        )
-        : categories;
+export default function StoreNavbar() {
+    const { auth, cartTotalQuantity, departments } = usePage().props as any;
+   console.log(auth);
+    const getInitials = (name: string) =>
+        name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
+
     return (
         <>
-            <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
 
                     {/* LOGO */}
-                    <Link href="/" className="text-xl font-bold tracking-tight">
+                    <Link href="/" className="text-xl font-bold tracking-tight flex-shrink-0">
                         MyStore
                     </Link>
 
-                    <div>
-                        <select
-                            value={selectedDepartment}
-                            onChange={(e) => {
-                                setSelectedDepartment(e.target.value);
-                                setSelectedCategory('');
-                            }}
-                            className="border rounded-md px-3 py-2"
-                        >
-                            <option value="">All Departments</option>
-
-                            {departments.map((department: any) => (
-                                <option
-                                    key={department.id}
-                                    value={department.id}
-                                >
-                                    {department.name}
-                                </option>
+                    {/* DEPARTMENTS NAVIGATION */}
+                    <NavigationMenu className="hidden md:flex">
+                        <NavigationMenuList>
+                            {departments?.map((dept: any) => (
+                                <NavigationMenuItem key={dept.id}>
+                                    <NavigationMenuTrigger className="text-sm font-medium">
+                                        {dept.name}
+                                    </NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <div className="w-48 p-2">
+                                            <Link
+                                                href={route('products.index', { department: dept.id })}
+                                                className="block px-3 py-2 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors mb-1"
+                                            >
+                                                All {dept.name}
+                                            </Link>
+                                            <div className="border-t border-border/50 my-1" />
+                                            {dept.categories?.map((cat: any) => (
+                                                <Link
+                                                    key={cat.id}
+                                                    href={route('products.index', { category: cat.id })}
+                                                    className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                                                >
+                                                    {cat.name}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </NavigationMenuContent>
+                                </NavigationMenuItem>
                             ))}
-                        </select>
-                        <select
-                            value={selectedCategory}
-                            onChange={(e) => setSelectedCategory(e.target.value)}
-                            className="border rounded-md px-3 py-2"
-                        >
-                            <option value="">All Categories</option>
+                        </NavigationMenuList>
+                    </NavigationMenu>
+                    <Link href={route('products.index')}>
+                       All Products
+                    </Link>
 
-                            {filteredCategories.map((category: any) => (
-                                <option
-                                    key={category.id}
-                                    value={category.id}
-                                >
-                                    {category.name}
-                                </option>
-                            ))}
-                        </select>
-                        <button
-                            onClick={handleFilter}
-                            className="bg-black text-white px-4 py-2 rounded-md"
+                    {auth.user?.role === 'admin' && (
+                        <Link
+                            href="/admin"
+                            className="text-sm font-medium text-muted-foreground hover:text-foreground"
                         >
-                            Search
-                        </button>
-                    </div>
-
-                    {/* LINKS */}
-                    <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-                        <Link href={route('products.index')} className="text-muted-foreground hover:text-foreground transition-colors">
-                            Products
+                            Admin Panel
                         </Link>
-                        
-                    </div>
+                    )}
 
+                    {auth.user?.vendor && (
+                        <Link
+                            href="/admin"
+                            className="text-sm font-medium text-muted-foreground hover:text-foreground"
+                        >
+                            Vendor Dashboard
+                        </Link>
+                    )} 
                     {/* RIGHT */}
                     <div className="flex items-center gap-2">
 
@@ -150,12 +145,10 @@ export default function StoreNavbar({ cartCount = 0 }) {
                                 </Button>
                             </div>
                         )}
-
                     </div>
                 </div>
             </nav>
             <FlashMessage />
         </>
-
     );
 }
