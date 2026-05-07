@@ -1,29 +1,20 @@
-
 import { Link, router, usePage } from '@inertiajs/react';
-import { ShoppingCart, Search, ChevronDown } from 'lucide-react';
+import { ShoppingCart, ChevronDown } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
+    DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuList,
-    NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import FlashMessage from './FlashMessage';
-import { useState } from 'react';
 
 export default function StoreNavbar() {
     const { auth, cartTotalQuantity, departments } = usePage().props as any;
-   console.log(auth);
+    const isAdminOrVendor = auth?.user?.roles?.includes('Admin') || auth?.user?.roles?.includes('Vendor');
     const getInitials = (name: string) =>
         name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
 
@@ -38,58 +29,44 @@ export default function StoreNavbar() {
                     </Link>
 
                     {/* DEPARTMENTS NAVIGATION */}
-                    <NavigationMenu className="hidden md:flex">
-                        <NavigationMenuList>
-                            {departments?.map((dept: any) => (
-                                <NavigationMenuItem key={dept.id}>
-                                    <NavigationMenuTrigger className="text-sm font-medium">
+                    <div className="hidden md:flex items-center gap-1">
+                        {departments?.map((dept: any) => (
+                            <DropdownMenu key={dept.id}>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="sm" className="gap-1 text-sm font-medium">
                                         {dept.name}
-                                    </NavigationMenuTrigger>
-                                    <NavigationMenuContent>
-                                        <div className="w-48 p-2">
-                                            <Link
-                                                href={route('products.index', { department: dept.id })}
-                                                className="block px-3 py-2 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors mb-1"
-                                            >
-                                                All {dept.name}
+                                        <ChevronDown className="w-3 h-3" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="start" className="w-48">
+                                    <DropdownMenuItem asChild>
+                                        <Link href={route('products.index', { department: dept.id })}>
+                                            All {dept.name}
+                                        </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    {dept.categories?.map((cat: any) => (
+                                        <DropdownMenuItem key={cat.id} asChild>
+                                            <Link href={route('products.index', { category: cat.id })}>
+                                                {cat.name}
                                             </Link>
-                                            <div className="border-t border-border/50 my-1" />
-                                            {dept.categories?.map((cat: any) => (
-                                                <Link
-                                                    key={cat.id}
-                                                    href={route('products.index', { category: cat.id })}
-                                                    className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-                                                >
-                                                    {cat.name}
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    </NavigationMenuContent>
-                                </NavigationMenuItem>
-                            ))}
-                        </NavigationMenuList>
-                    </NavigationMenu>
-                    <Link href={route('products.index')}>
-                       All Products
+                                        </DropdownMenuItem>
+                                    ))}
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        ))}
+                    </div>
+
+                    <Link className="text-sm text-muted-foreground hover:text-foreground transition-colors" href={route('products.index')}>
+                        All Products
                     </Link>
 
-                    {auth.user?.role === 'admin' && (
-                        <Link
-                            href="/admin"
-                            className="text-sm font-medium text-muted-foreground hover:text-foreground"
-                        >
-                            Admin Panel
-                        </Link>
+                    {isAdminOrVendor && (
+                        <a href="/admin" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                            Dashboard
+                        </a>
                     )}
 
-                    {auth.user?.vendor && (
-                        <Link
-                            href="/admin"
-                            className="text-sm font-medium text-muted-foreground hover:text-foreground"
-                        >
-                            Vendor Dashboard
-                        </Link>
-                    )} 
                     {/* RIGHT */}
                     <div className="flex items-center gap-2">
 

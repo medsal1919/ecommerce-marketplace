@@ -14,6 +14,7 @@ class ProductController extends Controller
     public function home()
     {
         $products = Product::visible()
+            ->latest()
             ->with(['user.vendor', 'departement', 'media'])
             ->paginate(12);
 

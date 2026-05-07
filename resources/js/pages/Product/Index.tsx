@@ -4,6 +4,7 @@ import StoreNavbar from '@/components/store-navbar';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { SlidersHorizontal, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import AppPagination from '@/components/AppPagination';
 
 export default function Index({ products, filters }: any) {
     const { departments } = usePage().props as any;
@@ -85,6 +86,7 @@ export default function Index({ products, filters }: any) {
                         </>
                     )}
                 </div>
+                <AppPagination links={products.meta.links} />
             </div>
         </>
     );

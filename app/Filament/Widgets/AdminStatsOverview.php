@@ -26,6 +26,11 @@ class AdminStatsOverview extends StatsOverviewWidget
                 ->color('warning')
                 ->icon('heroicon-o-building-storefront'),
 
+            Stat::make('Total Admins', User::role(RolesEnum::Admin->value)->count())
+                ->description('Platform admins')
+                ->color('danger')
+                ->icon('heroicon-o-shield-check'),
+
             Stat::make('Pending Vendors', Vendor::where('status', VendorStatusEnum::Pending->value)->count())
                 ->description('Waiting for approval')
                 ->color('danger')

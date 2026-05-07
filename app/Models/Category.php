@@ -25,4 +25,9 @@ class Category extends Model
     {
         return $this->hasMany(Category::class, 'parent_id');
     }
+
+    public function departement(): BelongsTo
+    {
+        return $this->belongsTo(Departement::class, 'departement_id');
+    }
 }

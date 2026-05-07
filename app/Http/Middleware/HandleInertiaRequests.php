@@ -49,10 +49,10 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
             'user' => $request->user()
                 ? [
-                    'id' => $request->user()->id,
-                    'name' => $request->user()->name,
-                    'email' => $request->user()->email,
-                    'role' => $request->user()->role, 
+                    'id'     => $request->user()->id,
+                    'name'   => $request->user()->name,
+                    'email'  => $request->user()->email,
+                    'roles'  => $request->user()->getRoleNames(), // ← Spatie
                     'vendor' => $request->user()->vendor,
                 ]
                 : null,
@@ -70,10 +70,7 @@ class HandleInertiaRequests extends Middleware
                     'name'            => $cat->name,
                     'departement_id'  => $cat->departement_id,
                 ]),
-                // 'categories' => $dept->categories->map(fn($cat) => [
-                //     'id'   => $cat->id,
-                //     'name' => $cat->name,
-                // ]),
+                
             ]),
         ]);
     }

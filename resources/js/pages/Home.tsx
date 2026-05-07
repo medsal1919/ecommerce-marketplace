@@ -3,6 +3,7 @@ import StoreNavbar from '@/components/store-navbar';
 import { Button } from '@/components/ui/button';
 import { ShoppingBag, Truck, Shield, RotateCcw } from 'lucide-react';
 import ProductItem from '@/components/ProductItem';
+import AppPagination from '@/components/AppPagination';
 
 export default function Home({ products }: { products: any }) {
     const { auth } = usePage().props as any;
@@ -83,6 +84,7 @@ export default function Home({ products }: { products: any }) {
                         ))}
                     </div>
                 </section>
+                <AppPagination links={products.meta.links} />
             </div>
         </>
     );
