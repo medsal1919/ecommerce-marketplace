@@ -16,7 +16,7 @@ class VendorResource extends JsonResource
             'slug'       => $this->slug,
             'description'=> $this->description,
 
-            // 'logo' => $this->resource->getFirstMediaUrl('logo'),
+            
            
 
             'user' => [

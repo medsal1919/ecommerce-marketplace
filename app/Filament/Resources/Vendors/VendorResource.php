@@ -43,4 +43,11 @@ class VendorResource extends Resource
     {
         return Filament::auth()->user()->hasRole(RolesEnum::Admin);
     }
+
+    public static function getRelations(): array
+    {
+        return [
+            \App\Filament\Resources\Vendors\RelationManagers\ProductsRelationManager::class,
+        ];
+    }
 }

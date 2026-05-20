@@ -16,9 +16,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('product_id')
-                 ->constrained();
+                 ->constrained()->cascadeOnDelete();
             $table->string('type')->default('Select');
             $table->timestamps();
+            
         });
 
         Schema::create('variation_type_options', function (Blueprint $table) {

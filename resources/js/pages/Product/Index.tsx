@@ -2,9 +2,10 @@
 import ProductItem from '@/components/ProductItem';
 import StoreNavbar from '@/components/store-navbar';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { SlidersHorizontal, Package } from 'lucide-react';
+import { Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AppPagination from '@/components/AppPagination';
+import StoreFooter from '@/components/StoreFooter';
 
 export default function Index({ products, filters }: any) {
     const { departments } = usePage().props as any;
@@ -20,7 +21,7 @@ export default function Index({ products, filters }: any) {
 
                 <div className="max-w-7xl mx-auto px-6 py-10">
 
-                    {/* Header */}
+                    
                     <div className="flex items-center justify-between mb-8">
                         <div>
                             <h1 className="text-3xl font-bold tracking-tight">
@@ -31,7 +32,7 @@ export default function Index({ products, filters }: any) {
                             </p>
                         </div>
 
-                        {/* Active Filters */}
+                        
                         {(filters?.department || filters?.category) && (
                             <Button variant="outline" size="sm" asChild>
                                 <Link href={route('products.index')}>
@@ -41,7 +42,7 @@ export default function Index({ products, filters }: any) {
                         )}
                     </div>
 
-                    {/* Products Grid */}
+                    
                     {products.data.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-32 gap-4 text-center">
                             <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
@@ -65,7 +66,7 @@ export default function Index({ products, filters }: any) {
                                 ))}
                             </div>
 
-                            {/* Pagination */}
+                            
                             {products.last_page > 1 && (
                                 <div className="flex items-center justify-center gap-2 mt-12">
                                     {products.prev_page_url && (
@@ -86,7 +87,9 @@ export default function Index({ products, filters }: any) {
                         </>
                     )}
                 </div>
-                <AppPagination links={products.meta.links} />
+                <AppPagination  links={products.meta.links} />
+                <StoreFooter />
+                
             </div>
         </>
     );

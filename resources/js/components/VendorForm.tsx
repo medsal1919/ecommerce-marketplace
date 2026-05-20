@@ -53,7 +53,7 @@ export default function VendorForm({ vendor }: { vendor: Vendor }) {
                 </Button>
             </div>
 
-            {/* Cover Image */}
+           
             <div className="grid gap-2">
                 <Label>Cover Image</Label>
                 <div
@@ -88,7 +88,7 @@ export default function VendorForm({ vendor }: { vendor: Vendor }) {
                 <InputError message={errors.cover_image} />
             </div>
 
-            {/* Store Name */}
+            
             <div className="grid gap-2">
                 <Label htmlFor="store_name">Store Name</Label>
                 <Input
@@ -101,7 +101,7 @@ export default function VendorForm({ vendor }: { vendor: Vendor }) {
                 <InputError message={errors.store_name} />
             </div>
 
-            {/* Store Address */}
+            
             <div className="grid gap-2">
                 <Label htmlFor="store_address">Store Address</Label>
                 <Input
@@ -113,7 +113,7 @@ export default function VendorForm({ vendor }: { vendor: Vendor }) {
                 <InputError message={errors.store_address} />
             </div>
 
-            {/* Submit */}
+            
             <div className="flex items-center gap-4">
                 <Button disabled={processing}>Update</Button>
 

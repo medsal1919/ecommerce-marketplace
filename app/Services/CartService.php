@@ -89,7 +89,7 @@ class CartService
     {
         $cartItems = $this->getCartItems();
 
-        // جلب كل المنتجات مرة واحدة
+        
         $productIds = array_column($cartItems, 'product_id');
         $products   = Product::with('vendor')
                         ->whereIn('id', $productIds)
@@ -218,7 +218,7 @@ class CartService
             );
         }
 
-        // امسح الـ cookies بعد النقل
+        
         Cookie::queue(Cookie::forget(self::COOKIE_NAME));
 
         $this->cachedCartItems = null;

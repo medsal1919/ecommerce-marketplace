@@ -36,7 +36,7 @@ export default function Carousel({ images }: Props) {
     return (
         <div className="flex gap-4">
 
-            {/* Thumbnails — على اليسار مثل Amazon */}
+            
             <div className="flex flex-col gap-2 w-20">
                 {images.map((image, index) => (
                     <button
@@ -59,7 +59,7 @@ export default function Carousel({ images }: Props) {
                 ))}
             </div>
 
-            {/* Main Image */}
+            
             <div className="flex-1 relative">
                 <div
                     className="aspect-square rounded-2xl overflow-hidden bg-muted cursor-zoom-in relative"
@@ -78,7 +78,7 @@ export default function Carousel({ images }: Props) {
                     />
                 </div>
 
-                {/* Prev / Next */}
+                
                 {images.length > 1 && (
                     <>
                         <button
@@ -96,7 +96,7 @@ export default function Carousel({ images }: Props) {
                     </>
                 )}
 
-                {/* Dots */}
+                
                 {images.length > 1 && (
                     <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
                         {images.map((_, index) => (

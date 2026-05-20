@@ -5,8 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import StoreNavbar from '@/components/store-navbar';
 import Carousel from '@/components/Carousel';
+import StoreFooter from '@/components/StoreFooter';
 
-// Types
+
 interface Image {
     id: number;
     thumb: string;
@@ -49,7 +50,7 @@ interface Product {
     variations: Variation[];
 }
 
-// Helper
+
 const arraysAreEqual = (a: any[], b: any[]): boolean => {
     if (a.length !== b.length) return false;
     return a.every((val, index) => val === b[index]);
@@ -89,7 +90,7 @@ export default function Show({
             .map(op => op.id)
             .sort();
 
-        for (let variation of (product.variations || [])) {  // ← أضف || []
+        for (let variation of (product.variations || [])) {  
             const optionIds = [...variation.variation_type_option_ids].sort();
             if (arraysAreEqual(selectedOptionIds, optionIds)) {
                 return {
@@ -180,7 +181,7 @@ export default function Show({
                     {type.options.map(option => {
                         const isSelected = selectedOptions[type.id]?.id === option.id;
 
-                        // Image type
+                        
                         if (type.type === 'Image') {
                             return (
                                 <button
@@ -207,7 +208,7 @@ export default function Show({
                             );
                         }
 
-                        // Select / Radio type
+                        
                         return (
                             <button
                                 key={option.id}
@@ -284,13 +285,13 @@ export default function Show({
                 <div className="max-w-7xl mx-auto px-6 py-12">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
 
-                        {/* Carousel */}
+                        
                         <Carousel images={images} />
 
-                        {/* Details */}
+                        
                         <div className="flex flex-col gap-6">
 
-                            {/* Title */}
+                            
                             <div>
                                 <h1 className="text-3xl font-bold tracking-tight">
                                     {product.title}
@@ -330,7 +331,7 @@ export default function Show({
                                 </div>
                             </div>
 
-                            {/* Price */}
+                            
                             <div className="flex items-baseline gap-2">
                                 <span className="text-4xl font-bold">
                                     ${Number(computedProduct.price).toFixed(2)}
@@ -342,13 +343,13 @@ export default function Show({
                                 )}
                             </div>
 
-                            {/* Variation Types */}
+                            
                             {renderProductVariationTypes()}
 
-                            {/* Add to Cart */}
+                            
                             {renderAddToCartButton()}
 
-                            {/* Description */}
+                            
                             <div className="border-t pt-6">
                                 <h2 className="font-semibold mb-2">Description</h2>
                                 <p className="text-muted-foreground leading-relaxed">
@@ -360,6 +361,7 @@ export default function Show({
                     </div>
                 </div>
             </div>
+            <StoreFooter />
         </>
     );
 }

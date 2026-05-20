@@ -102,6 +102,7 @@ class ProductResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->recordUrl(fn($record) => \App\Filament\Resources\Products\ProductResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 SpatieMediaLibraryImageColumn::make('images')
                     ->collection('images')
@@ -142,6 +143,11 @@ class ProductResource extends Resource
             ->actions([
                 EditAction::make(),
                 DeleteAction::make(),
+                \Filament\Actions\Action::make('view')
+                    ->label('View')
+                    ->icon('heroicon-o-eye')
+                    ->url(fn($record) => route('products.show', $record->slug))
+                    ->openUrlInNewTab(),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
@@ -180,17 +186,35 @@ class ProductResource extends Resource
             && $user->vendor?->status === VendorStatusEnum::Approved->value;
     }
 
-    
-
 
     public static function getEloquentQuery(): Builder
     {
+        
         $query = parent::getEloquentQuery();
 
-        if (auth()->user()->vendor) {
-            $query->where('created_by', auth()->id());
+        $user = auth()->user();
+
+
+        // Admin يرى كل المنتجات
+        if ($user->hasRole(RolesEnum::Admin)) {
+            return $query;
         }
 
-        return $query;
+        // Vendor يرى فقط منتجاته
+        return $query->where('created_by', $user->id);
     }
+
+    public static function canCreate(): bool
+    {
+        $user = Filament::auth()->user();
+        
+        // Admin لا يمكنه إنشاء منتجات
+        if ($user->hasRole(RolesEnum::Admin)) return false;
+        
+        return $user->hasRole(RolesEnum::Vendor)
+            && $user->vendor?->status === VendorStatusEnum::Approved->value;
+    }
+
+
+    
 }

@@ -16,11 +16,21 @@ class ProductController extends Controller
         $products = Product::visible()
             ->latest()
             ->with(['user.vendor', 'departement', 'media'])
-            ->paginate(12);
+            ->limit(8)
+            ->get();
 
+        $vendors = \App\Models\Vendor::where('status', \App\VendorStatusEnum::Approved->value)
+            ->limit(6)
+            ->get()
+            ->map(fn($v) => [
+                'user_id'     => $v->user_id,
+                'store_name'  => $v->store_name,
+                'cover_image' => $v->getFirstMediaUrl('cover_image'),
+            ]);
 
         return inertia('Home', [
-            'products' => ProductListResource::collection($products),
+            'products' => ProductListResource::collection($products)->resolve(),
+            'vendors'  => $vendors,
         ]);
     }
 
@@ -53,9 +63,13 @@ class ProductController extends Controller
             $query->where('category_id', $request->category);
         }
 
+        if($request->has('search')){
+            $query->where('title' , 'like' , '%' . request('search') . '%');
+        }
+
         $products = $query
             ->latest()
-            ->paginate(12)
+            ->paginate(15)
             ->withQueryString();
 
         return inertia('Product/Index', [

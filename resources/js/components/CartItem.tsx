@@ -19,7 +19,7 @@ interface CartItemType {
   options: Option[];
 }
 
-// helpers
+
 function productRoute(slug: string, options: Option[]): string {
   const params = new URLSearchParams();
   options.forEach(option => {
@@ -52,7 +52,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
   return (
     <div className="flex gap-4 py-4 border-b border-border/50 last:border-0">
 
-      {/* Image */}
+      
       <div className="w-24 h-24 rounded-xl overflow-hidden bg-muted flex-shrink-0">
         {item.image ? (
           <img
@@ -65,10 +65,10 @@ export default function CartItem({ item }: { item: CartItemType }) {
         )}
       </div>
 
-      {/* Details */}
+     
       <div className="flex flex-col gap-1 flex-1">
 
-        {/* Title */}
+        
         <Link
           href={productRoute(item.slug, item.options)}
           className="font-semibold text-foreground hover:text-primary transition-colors line-clamp-1"
@@ -76,7 +76,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
           {item.title}
         </Link>
 
-        {/* Options */}
+        
         {item.options.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {item.options.map(option => (
@@ -90,12 +90,12 @@ export default function CartItem({ item }: { item: CartItemType }) {
           </div>
         )}
 
-        {/* Price */}
+        
         <span className="text-sm font-bold text-foreground">
           ${Number(item.price).toFixed(2)}
         </span>
 
-        {/* Quantity + Remove */}
+        
         <div className="flex items-center gap-3 mt-auto">
           <select
             value={item.quantity}
@@ -119,7 +119,7 @@ export default function CartItem({ item }: { item: CartItemType }) {
         </div>
       </div>
 
-      {/* Total */}
+      
       <div className="text-right flex-shrink-0">
         <span className="font-bold text-foreground">
           ${Number(item.price * item.quantity).toFixed(2)}

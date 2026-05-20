@@ -1,5 +1,5 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { ShoppingCart, ChevronDown } from 'lucide-react';
+import { ShoppingCart, ChevronDown, Search } from 'lucide-react';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,24 +12,43 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import FlashMessage from './FlashMessage';
 
+import { useState } from 'react';
+
+import {
+    
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
+
 export default function StoreNavbar() {
     const { auth, cartTotalQuantity, departments } = usePage().props as any;
     const isAdminOrVendor = auth?.user?.roles?.includes('Admin') || auth?.user?.roles?.includes('Vendor');
     const getInitials = (name: string) =>
         name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
+    const [search, setSearch] = useState('');
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (search.trim()) {
+            router.get(route('products.index'), { search });
+        }
+    };
 
     return (
         <>
             <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
                 <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
 
-                    {/* LOGO */}
+                 
                     <Link href="/" className="text-xl font-bold tracking-tight flex-shrink-0">
                         MyStore
                     </Link>
 
-                    {/* DEPARTMENTS NAVIGATION */}
-                    <div className="hidden md:flex items-center gap-1">
+                    
+                     <div className="hidden md:flex items-center gap-1">
                         {departments?.map((dept: any) => (
                             <DropdownMenu key={dept.id}>
                                 <DropdownMenuTrigger asChild>
@@ -57,6 +76,19 @@ export default function StoreNavbar() {
                         ))}
                     </div>
 
+                    <form onSubmit={handleSearch} className="flex items-center gap-2">
+                        <div className="relative">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={e => setSearch(e.target.value)}
+                                placeholder="Search products..."
+                                className="pl-9 pr-4 py-2 text-sm rounded-lg border border-border bg-muted/50 focus:outline-none focus:ring-2 focus:ring-ring w-48 focus:w-64 transition-all"
+                            />
+                        </div>
+                    </form>
+
                     <Link className="text-sm text-muted-foreground hover:text-foreground transition-colors" href={route('products.index')}>
                         All Products
                     </Link>
@@ -67,10 +99,10 @@ export default function StoreNavbar() {
                         </a>
                     )}
 
-                    {/* RIGHT */}
+                   
                     <div className="flex items-center gap-2">
 
-                        {/* CART */}
+                        
                         <Button variant="ghost" size="icon" className="relative" asChild>
                             <Link href={route('cart.index')}>
                                 <ShoppingCart className="w-5 h-5" />
@@ -82,7 +114,7 @@ export default function StoreNavbar() {
                             </Link>
                         </Button>
 
-                        {/* USER */}
+                        
                         {auth?.user ? (
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import StoreNavbar from '@/components/store-navbar';
 import CartItem from '@/components/CartItem';
+import StoreFooter from '@/components/StoreFooter';
 
 interface Option {
   id: number;
@@ -53,7 +54,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
 
         <div className="max-w-6xl mx-auto px-6 py-12">
 
-          {/* Header */}
+          
           <div className="flex items-center gap-4 mb-10">
             <Link
               href={route('home')}
@@ -71,7 +72,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
             </div>
           </div>
 
-          {/* Empty State */}
+          
           {isEmpty ? (
             <div className="flex flex-col items-center justify-center py-32 gap-6 text-center">
               <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center">
@@ -92,14 +93,14 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
           ) : (
             <div className="flex flex-col lg:flex-row gap-8">
 
-              {/* Cart Items */}
+             
               <div className="flex-1 flex flex-col gap-6">
                 {groups.map(group => (
                   <div
                     key={group.vendor.id}
                     className="bg-card border border-border/50 rounded-2xl overflow-hidden"
                   >
-                    {/* Vendor Header */}
+                   
                     <div className="flex items-center gap-2 px-6 py-4 border-b border-border/50 bg-muted/30">
                       <Store className="w-4 h-4 text-muted-foreground" />
                       <span className="font-semibold text-sm">
@@ -110,7 +111,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
                       </span>
                     </div>
 
-                    {/* Items */}
+                   
                     <div className="px-6">
                       {group.items.map(item => (
                         <CartItem
@@ -120,7 +121,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
                       ))}
                     </div>
 
-                    {/* Vendor Subtotal */}
+                    
                     <div className="flex items-center justify-between px-6 py-4 border-t border-border/50 bg-muted/20">
                       Subtotal
                       <Link href={route('vendor.show', group.vendor.id)} className="font-semibold text-sm hover:text-primary transition-colors text-muted-foreground">
@@ -134,7 +135,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
                 ))}
               </div>
 
-              {/* Order Summary */}
+              
               <div className="lg:w-80 flex-shrink-0">
                 <div className="bg-card border border-border/50 rounded-2xl p-6 sticky top-6">
                   <h2 className="font-bold text-lg mb-6">Order Summary</h2>
@@ -178,6 +179,7 @@ export default function Index({ cartItems, totalPrice, totalQuantity }: Props) {
           )}
         </div>
       </div>
+      <StoreFooter />
     </>
   );
 }

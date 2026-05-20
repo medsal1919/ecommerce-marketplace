@@ -22,7 +22,7 @@ export default function AppPagination({ links }: PaginationProps) {
     if (links.length <= 3) return null;
 
     return (
-        <Pagination className="mt-8">
+        <Pagination className="mb-8">
             <PaginationContent>
                 {links.map((link, index) => {
                     // Previous

@@ -22,7 +22,7 @@ export default function ProductItem({ product }: { product: Product }) {
     return (
         <div className="flex p-3 flex-col bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer group">
             
-            {/* Image — clickable لـ product */}
+            
             <Link href={route('products.show', product.slug)} className="block">
                 <div className="relative overflow-hidden bg-muted aspect-square">
                     {product.image ? (
@@ -40,7 +40,7 @@ export default function ProductItem({ product }: { product: Product }) {
                 </div>
             </Link>
 
-            {/* Content */}
+           
             <Link href={route('products.show', product.slug)} className=" flex flex-col gap-3 p-4 flex-1">
                 <Link
                     href={route('products.index', {
@@ -55,7 +55,7 @@ export default function ProductItem({ product }: { product: Product }) {
                 </h3>
             </Link>
 
-            {/* Vendor + Price — خارج الـ Link */}
+            
             <div className="px-4 pb-4 flex flex-col gap-3">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Store className="w-3.5 h-3.5" />

@@ -3,6 +3,7 @@ import { MapPin, Store, Package } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import StoreNavbar from '@/components/store-navbar';
 import ProductItem from '@/components/ProductItem';
+import StoreFooter from '@/components/StoreFooter';
 
 interface Vendor {
     user_id: number;
@@ -19,7 +20,7 @@ interface Product {
     price: number;
     quantity: number;
     image: string;
-    user: { id: number; name: string };
+    user: { id: number; name: string ,vendor_id: number | null; };
     departement: { id: number; name: string };
 }
 
@@ -42,7 +43,7 @@ export default function Show({ vendor, products }: Props) {
             <div className="min-h-screen bg-background">
                 <StoreNavbar />
 
-                {/* Cover Image */}
+               
                 <div className="relative w-full h-48 bg-muted overflow-hidden">
                     {vendor.cover_image ? (
                         <img
@@ -60,7 +61,7 @@ export default function Show({ vendor, products }: Props) {
 
                 <div className="max-w-7xl mx-auto px-6">
 
-                    {/* Store Info */}
+                    
                     <div className="flex items-center gap-4 mt-6 mb-10">
                         <div className="w-16 h-16 rounded-2xl bg-card border border-border shadow-lg flex items-center justify-center flex-shrink-0">
                             <Store className="w-8 h-8 text-muted-foreground" />
@@ -99,7 +100,7 @@ export default function Show({ vendor, products }: Props) {
                         </div>
                     </div>
 
-                    {/* Products */}
+                    
                     {products.data.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-32 gap-4 text-center">
                             <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
@@ -120,7 +121,7 @@ export default function Show({ vendor, products }: Props) {
                                 ))}
                             </div>
 
-                            {/* Pagination */}
+                            
                             {products.last_page > 1 && (
                                 <div className="flex items-center justify-center gap-2 mt-12">
                                     {products.prev_page_url && (
@@ -148,6 +149,7 @@ export default function Show({ vendor, products }: Props) {
                     )}
                 </div>
             </div>
+            <StoreFooter />
         </>
     );
 }

@@ -54,8 +54,8 @@ class ManageProductVariations extends EditRecord
                         ->nullable(),
                 ])
                 ->columnSpanFull()
-                ->addable(false)   // لا يضيف يدوياً
-                ->deletable(false) // لا يحذف يدوياً
+                ->addable(false)   
+                ->deletable(false) 
                 ->reorderable(false),
         ]);
     }
@@ -65,15 +65,15 @@ class ManageProductVariations extends EditRecord
         $product = $this->getRecord();
         $variationTypes = $product->variationTypes()->with('options')->get();
 
-        // بناء arrays لكل type
+
         $optionArrays = $variationTypes->mapWithKeys(fn($type) => [
             'option_' . $type->id => $type->options->pluck('id')->toArray()
         ])->toArray();
 
-        // توليد كل الـ combinations
+ 
         $combinations = $this->cartesianProduct($optionArrays);
 
-        // الـ variations الموجودة في DB
+        
         $existing = $product->variations()
             ->with('options')
             ->get()
@@ -91,7 +91,7 @@ class ManageProductVariations extends EditRecord
                 return $row;
             })->toArray();
 
-        // دمج الجديدة مع الموجودة
+       
         $data['variations'] = $this->mergeCartesianWithExisting($combinations, $existing);
 
         return $data;
@@ -101,13 +101,13 @@ class ManageProductVariations extends EditRecord
     {
         $product = $this->getRecord();
 
-        // احذف القديمة
+   
         $product->variations()->each(function ($variation) {
             $variation->options()->detach();
             $variation->delete();
         });
 
-        // أنشئ الجديدة
+       
         foreach ($data['variations'] as $variationData) {
             $variation = $product->variations()->create([
                 'price'    => $variationData['price'] ?? null,
